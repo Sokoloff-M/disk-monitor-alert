@@ -1,3 +1,4 @@
+import requests
 import shutil
 import smtplib
 import os
@@ -39,6 +40,30 @@ def send_email_alert(free_percent, total_gb, free_gb):
     except Exception as e:
         print(f"Ошибка отправки письма: {e}")
 
+# --- НОВАЯ ФУНКЦИЯ ДЛЯ VK ---
+#def send_vk_message(message_text):
+    token = os.getenv("VK_TOKEN")
+    user_id = os.getenv("VK_USER_ID")
+    
+    url = "https://api.vk.com/method/messages.send"
+    params = {
+        "user_id": user_id,
+        "message": message_text,
+        "access_token": token,
+        "v": "5.131",
+        "random_id": 0
+    }
+    
+    try:
+        response = requests.get(url, params=params)
+        data = response.json()
+        if 'error' in data:
+            print(f"Ошибка VK API: {data['error']['error_msg']}")
+        else:
+            print("Уведомление успешно отправлено в VK!")
+    except Exception as e:
+        print(f"Ошибка отправки в VK: {e}")
+
 def check_disk_space():
     total, used, free = shutil.disk_usage("/")
     total_gb = total // (2**30)
@@ -47,7 +72,11 @@ def check_disk_space():
     
     if free_percent < THRESHOLD_PERCENT:
         print(f"⚠️ Внимание! Свободно всего {free_percent:.1f}%")
+        
+        alert_text = f"⚠️ Мало места на диске! Свободно: {free_percent:.1f}%"
+        
         send_email_alert(free_percent, total_gb, free_gb)
+        send_vk_message(alert_text)
     else:
         print(f"Всё в порядке. Свободно: {free_percent:.1f}%")
 
