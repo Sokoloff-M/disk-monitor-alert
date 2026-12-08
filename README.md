@@ -6,6 +6,7 @@
 *   Python 3
 *   `smtplib` (отправка email)
 *   `python-dotenv` (работа с переменными окружения)
+*   VK API (Bots/Community)
 
 ## 🚀 Как использовать
 1. Установите зависимости:
