@@ -41,9 +41,10 @@ def send_email_alert(free_percent, total_gb, free_gb):
         print(f"Ошибка отправки письма: {e}")
 
 # --- НОВАЯ ФУНКЦИЯ ДЛЯ VK ---
-#def send_vk_message(message_text):
+def send_vk_message(message_text):
     token = os.getenv("VK_TOKEN")
     user_id = os.getenv("VK_USER_ID")
+    group_id = os.getenv("GROUP_ID")
     
     url = "https://api.vk.com/method/messages.send"
     params = {
@@ -51,7 +52,8 @@ def send_email_alert(free_percent, total_gb, free_gb):
         "message": message_text,
         "access_token": token,
         "v": "5.131",
-        "random_id": 0
+        "random_id": 0,
+        "from_group": group_id
     }
     
     try:
@@ -60,10 +62,9 @@ def send_email_alert(free_percent, total_gb, free_gb):
         if 'error' in data:
             print(f"Ошибка VK API: {data['error']['error_msg']}")
         else:
-            print("Уведомление успешно отправлено в VK!")
+            print("Уведомление успешно отправлено в VK (от сообщества)!")
     except Exception as e:
         print(f"Ошибка отправки в VK: {e}")
-
 def check_disk_space():
     total, used, free = shutil.disk_usage("/")
     total_gb = total // (2**30)
