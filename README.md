@@ -7,6 +7,10 @@
 *   `smtplib` (отправка email)
 *   `python-dotenv` (работа с переменными окружения)
 *   VK API (Bots/Community)
+*   ## 🐳 Запуск через Docker
+1. Соберите образ:
+   ```bash
+   docker build -t disk-monitor .
 
 ## 🚀 Как использовать
 1. Установите зависимости:
