@@ -11,6 +11,8 @@
 1. Соберите образ:
    ```bash
    docker build -t disk-monitor .
+2. Запустите контейнер
+3. docker run --rm --env-file .env disk-monitor
 
 ## 🚀 Как использовать
 1. Установите зависимости:
